@@ -4,15 +4,15 @@ import java.util.*;
 
 public class ArbolDecision {
 
-    private final int minElementos = 5;
+    // CAMBIADO A 1 PARA QUE NO SE DETENGA CON POCOS DATOS
+    private final int minElementos = 1;
     private final int maxProfundidad = 10;
     private final double purezaAceptacion = 0.95;
 
     private Nodo raiz;
-    private String[] nombresClases; // Para traducir los índices a texto
+    private String[] nombresClases;
 
     public void entrenar(double[][] X, String[] y) {
-        // Mapeamos los nombres de los países a enteros (0, 1, 2...) para mayor velocidad
         Map<String, Integer> mapaClases = new HashMap<>();
         List<String> listaClases = new ArrayList<>();
         int[] yInt = new int[y.length];
@@ -37,7 +37,6 @@ public class ArbolDecision {
         int total = indices.size();
         int numClases = nombresClases.length;
 
-        // 1. Contar clases
         int[] conteoClases = new int[numClases];
         for (int idx : indices) conteoClases[y[idx]]++;
 
@@ -51,13 +50,11 @@ public class ArbolDecision {
         }
         double pureza = (double) maxConteo / total;
 
-        // 2. Condiciones de parada
         if (profundidad >= maxProfundidad || total < minElementos || pureza >= purezaAceptacion) {
             nodo.clasePredicha = nombresClases[claseMayoritaria];
             return nodo;
         }
 
-        // 3. Búsqueda de la mejor división (Optimizada)
         double mejorGini = Double.MAX_VALUE;
         int mejorAtributo = -1;
         double mejorUmbral = 0;
@@ -81,7 +78,6 @@ public class ArbolDecision {
                 int idx = indices.get(i);
                 int clase = y[idx];
 
-                // Actualización O(1) del cálculo de Gini
                 sumSqIzq += 2 * conteoIzq[clase] + 1;
                 conteoIzq[clase]++;
                 izqSize++;
@@ -114,7 +110,6 @@ public class ArbolDecision {
             return nodo;
         }
 
-        // 4. Dividir y crear hijos
         nodo.indiceAtributo = mejorAtributo;
         nodo.umbral = mejorUmbral;
 

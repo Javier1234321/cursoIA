@@ -15,6 +15,11 @@ public class VectorizadorEstilo {
         double palabrasPorOracion = palabras.length;
         double ratioPuntuacion = (double) totalPuntuacion / (oracion.length() + 1);
 
-        return new double[]{promedioLetras, palabrasPorOracion, ratioPuntuacion};
+        // NORMALIZADO para que la distancia euclidiana funcione bien
+        return new double[]{
+                promedioLetras / 10.0,
+                palabrasPorOracion / 30.0,
+                ratioPuntuacion * 10.0
+        };
     }
 }
